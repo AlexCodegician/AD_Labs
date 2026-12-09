@@ -1,0 +1,45 @@
+from pyod.utils.data import generate_data
+from pyod.models.deep_svdd import DeepSVDD
+from sklearn.metrics import balanced_accuracy_score, roc_auc_score
+import matplotlib.pyplot as plt
+
+x_ant, x_test, y_ant, y_test = generate_data(n_train = 300, n_test = 200, n_features = 3, contamination=0.15)
+
+model = DeepSVDD(n_features = 3, contamination = 0.15)
+model.fit(x_ant)
+pred_labeluri_test = model.predict(x_test)
+pred_scoruri_test = model.decision_function(x_test)
+
+ba_scor = balanced_accuracy_score(y_test, pred_labeluri_test)
+roc_auc_scor = roc_auc_score(y_test, pred_scoruri_test)
+
+print(ba_scor)
+print(roc_auc_scor)
+
+pred_labeluri_ant = model.predict(x_ant)
+
+fig, axe = plt.subplots(2, 2, figsize=(10, 10), subplot_kw={'projection': '3d'})
+
+axe[0, 0].scatter(x_ant[y_ant == 0, 0], x_ant[y_ant == 0, 1], x_ant[y_ant == 0, 2], c='blue', label='Inliers')
+axe[0, 0].scatter(x_ant[y_ant == 1, 0], x_ant[y_ant == 1, 1], x_ant[y_ant == 1, 2], c='red', label='Outliers')
+axe[0, 0].set_title("Train - Real")
+axe[0, 0].legend()
+
+axe[0, 1].scatter(x_ant[pred_labeluri_ant == 0, 0], x_ant[pred_labeluri_ant == 0, 1], x_ant[pred_labeluri_ant == 0, 2], c='blue', label='Inliers')
+axe[0, 1].scatter(x_ant[pred_labeluri_ant == 1, 0], x_ant[pred_labeluri_ant == 1, 1], x_ant[pred_labeluri_ant == 1, 2], c='red', label='Outliers')
+axe[0, 1].set_title("Train - Prezis")
+axe[0, 1].legend()
+
+axe[1, 0].scatter(x_test[y_test == 0, 0], x_test[y_test == 0, 1], x_test[y_test == 0, 2], c='blue', label='Inliers')
+axe[1, 0].scatter(x_test[y_test == 1, 0], x_test[y_test == 1, 1], x_test[y_test == 1, 2], c='red', label='Outliers')
+axe[1, 0].set_title("Test - Real")
+axe[1, 0].legend()
+
+axe[1, 1].scatter(x_test[pred_labeluri_test == 0, 0], x_test[pred_labeluri_test == 0, 1], x_test[pred_labeluri_test == 0, 2], c='blue', label='Inliers')
+axe[1, 1].scatter(x_test[pred_labeluri_test == 1, 0], x_test[pred_labeluri_test == 1, 1], x_test[pred_labeluri_test == 1, 2], c='red', label='Outliers')
+axe[1, 1].set_title("Test - Prezis")
+axe[1, 1].legend()
+
+fig.suptitle('Deep SVDD')
+plt.tight_layout()
+plt.show()
