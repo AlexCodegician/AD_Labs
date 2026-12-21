@@ -12,5 +12,3 @@ Metrica: Average Precision.
 - **PCA_16.12:** un prim PCA cu albire pe toate randurile da distanta Mahalanobis; se elimina cel mai extrem 1%, apoi PCA-ul este invatat doar pe randurile ramase, dar aplicat pe toate; scorul este abaterea pe ultima componenta, unde datele normale aproape nu variaza.
 - **PCA_2praguri_17.12:** doua eliminari (cel mai extrem 1% dupa Mahalanobis, apoi inca 1% de pe ultima componenta); PCA-ul final este invatat fara ele si aplicat pe toate randurile; scorul se calculeaza la fel.
 - **familia_cea_mai_mare_18.12:** K-Means pe directiile celor mai extreme randuri gaseste directia anomaliilor; scorul este mare pentru randurile aflate departe de centrul datelor, dar aproape de aceasta directie (si in acelasi sens).
-
-`data.csv` si submisiile anterioare nu sunt incluse.
