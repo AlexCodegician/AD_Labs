@@ -1,8 +1,5 @@
 # Kaggle Competition 1: FMI Anomaly Detection 2026-2027
 
-Detectarea anomaliilor fara etichete: 234.385 de randuri, 37 de caracteristici.
-Metrica: Average Precision.
-
 | Notebook | Metoda | Scor public |
 |---|---|---|
 | `PCA_16.12.2026.ipynb` | PCA cu albire, scor = abaterea pe ultima componenta | 0.7297 |
